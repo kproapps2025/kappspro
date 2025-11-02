@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KApps Pro - Premium Android Apps</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles for animations and modern feel */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Deep dark background for the "pro" feel */
+            background-color: #0a0a1a;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Particle canvas positioning */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Animated gradient for buttons */
+        .btn-gradient {
+            background-image: linear-gradient(to right, #8e2de2 0%, #4a00e0 51%, #8e2de2 100%);
+            background-size: 200% auto;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-gradient:hover {
+            background-position: right center;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(142, 45, 226, 0.5);
+        }
+
+        /* Animated gradient for headings */
+        .text-gradient {
+            background: linear-gradient(to right, #c084fc, #a78bfa, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-flow 5s linear infinite;
+        }
+
+        @keyframes text-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* App Card styles with hover effect */
+        .app-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease-in-out;
+            transform: perspective(1000px); /* For 3D-like hover */
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(142, 45, 226, 0.4);
+            border-color: rgba(167, 139, 250, 0.5);
+        }
+        
+        /* Scroll animation: fade-in-up */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom glass-morphism header */
+        header {
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hide scrollbar for screenshot gallery */
+        .screenshot-gallery::-webkit-scrollbar {
+            display: none;
+        }
+        .screenshot-gallery {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Fixed Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-gradient bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400">
+                KApps Pro
+            </h1>
+            <a href="#apps" class="text-gray-300 hover:text-white transition-colors">Our Apps</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 relative z-10">
+
+        <!-- Hero Section -->
+        <section class="container mx-auto px-6 py-20 md:py-32 text-center">
+            <h2 class="text-4xl md:text-6xl font-black text-white leading-tight mb-4 fade-in-up">
+                Elevate Your <span class="text-gradient">Android Experience</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 fade-in-up" style="transition-delay: 0.2s;">
+                Discover our suite of premium applications designed to bring beauty, sound, and personality to your device.
+            </p>
+            <a href="#apps" class="btn-gradient text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg inline-block fade-in-up" style="transition-delay: 0.4s;">
+                Explore Apps
+            </a>
+        </section>
+
+        <!-- App Feature Section -->
+        <section id="apps" class="container mx-auto px-6 py-20">
+            
+            <!-- App Info -->
+            <div class="flex flex-col items-center text-center">
+                <img src="https://i.ibb.co/BVYL94Lf/appiconfinal.png" 
+                     alt="Beautiful Wallpapers 4K App Icon"
+                     class="w-32 h-32 md:w-40 md:h-40 rounded-3xl shadow-2xl border-2 border-purple-600 fade-in-up"
+                     onerror="this.src='https://placehold.co/160x160/8e2de2/ffffff?text=KApps'">
+                
+                <h3 class="text-4xl md:text-5xl font-bold text-white mt-6 mb-4 fade-in-up" style="transition-delay: 0.2s;">
+                    Beautiful Wallpapers 4K
+                </h3>
+                
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-8 fade-in-up" style="transition-delay: 0.3s;">
+                    Transform your screen with a stunning collection of crystal-clear 4K wallpapers. Daily updates and endless categories to personalize your device.
+                </p>
+                
+                <a href="https://play.google.com/store/apps/details?id=com.kappspro.wallpaper4k" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-gradient text-white font-semibold py-3 px-8 rounded-full text-lg shadow-lg inline-flex items-center justify-center fade-in-up" 
+                   style="transition-delay: 0.4s;">
+                    <!-- Google Play SVG Icon Removed -->
+                    <span>Download on Google Play</span>
+                </a>
+            </div>
+
+            <!-- Screenshot Gallery -->
+            <div class="mt-24">
+                <h4 class="text-3xl font-bold text-white text-center mb-10 fade-in-up" style="transition-delay: 0.5s;">
+                    See It In Action
+                </h4>
+                
+                <!-- Horizontal Scrolling Container -->
+                <div class="flex overflow-x-auto space-x-4 md:space-x-6 py-4 px-2 fade-in-up screenshot-gallery snap-x snap-mandatory" style="transition-delay: 0.6s; -webkit-overflow-scrolling: touch;">
+                    
+                    <!-- Screenshot 1 -->
+                    <img src="https://i.ibb.co/BKYXMTgM/Group-119.jpg" alt="App Screenshot 1" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+1'">
+                    
+                    <!-- Screenshot 2 -->
+                    <img src="https://i.ibb.co/GfL8yw3C/Group-120.jpg" alt="App Screenshot 2" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+2'">
+
+                    <!-- Screenshot 3 -->
+                    <img src="https://i.ibb.co/gLbdcDNZ/Group-121.jpg" alt="App Screenshot 3" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+3'">
+
+                    <!-- Screenshot 4 -->
+                    <img src="https://i.ibb.co/C3sWnpbb/Group-122.jpg" alt="App Screenshot 4" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+4'">
+
+                    <!-- Screenshot 5 -->
+                    <img src="https://i.ibb.co/7dny0DFv/Group-123.jpg" alt="App Screenshot 5" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+5'">
+
+                    <!-- Screenshot 6 -->
+                    <img src="https://i.ibb.co/n9Dw9rJ/Group-124.jpg" alt="App Screenshot 6" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+6'">
+                         
+                    <!-- Screenshot 7 -->
+                    <img src="https://i.ibb.co/S7RLHYqg/Group-125.jpg" alt="App Screenshot 7" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+7'">
+                         
+                    <!-- Screenshot 8 -->
+                    <img src="https://i.ibb.co/jPynWdTR/Group-126.jpg" alt="App Screenshot 8" loading="lazy"
+                         class="rounded-xl md:rounded-2xl shadow-lg h-80 md:h-96 w-auto flex-shrink-0 transition-transform duration-300 hover:scale-105 snap-center"
+                         onerror="this.src='https://placehold.co/200x400/8e2de2/ffffff?text=Screenshot+8'">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-10 mt-20 border-t border-gray-800 relative z-10">
+        <p class="text-gray-400">&copy; 2025 KApps Pro. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- Particle Background Animation ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        // Particle object
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+
+            // Method to draw individual particle
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            // Check particle position, move particle
+            update() {
+                // Check if particle is still within canvas
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+
+                // Move particle
+                this.x += this.directionX;
+                this.y += this.directionY;
+
+                this.draw();
+            }
+        }
+
+        // Create particle array
+        function initParticles() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 0.5;
+                let x = (Math.random() * ((canvas.width - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((canvas.height - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * .4) - .2;
+                let directionY = (Math.random() * .4) - .2;
+                // Soft purple/blue color for particles
+                let color = 'rgba(167, 139, 250, 0.3)';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        // Animation loop
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+        }
+
+        // Resize event
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+
+        
+        // --- Scroll Fade-In Animation ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Stop observing once it's visible to save resources
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with the 'fade-in-up' class
+        const fadeElements = document.querySelectorAll('.fade-in-up');
+        fadeElements.forEach(el => observer.observe(el));
+
+    </script>
+</body>
+</html>
+
+
